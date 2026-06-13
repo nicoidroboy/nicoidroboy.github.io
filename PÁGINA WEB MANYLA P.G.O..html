@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manyla P.G.O</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde-oscuro: #0f3d2e;
+      --verde-medio: #2f7d32;
+      --verde-claro: #4caf50;
+      --crema: #f5f0e8;
+      --blanco: #ffffff;
+      --texto: #222;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--texto);
+      background: var(--blanco);
+    }
+
+    /* ===== BARRA DE NAVEGACIÓN ===== */
+    .barra-nav {
+      background: var(--verde-oscuro);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--verde-claro);
+    }
+
+    /* ===== BANNER PRINCIPAL ===== */
+    .banner {
+      position: relative;
+      height: 480px;
+      background: url("https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1400&q=80") no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 40, 20, 0.62);
+    }
+
+    .banner-texto {
+      position: relative;
+      color: white;
+      padding: 40px;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    .banner-texto h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .banner-texto p {
+      font-size: 16px;
+      margin-bottom: 28px;
+      line-height: 1.8;
+      font-weight: 300;
+      opacity: 0.92;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--verde-medio);
+      color: white;
+      padding: 12px 24px;
+      margin: 6px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.25s, transform 0.15s;
+    }
+
+    .btn:hover {
+      background: #1e5c23;
+      transform: translateY(-2px);
+    }
+
+    /* ===== SECCIONES GENERALES ===== */
+    section {
+      padding: 70px 80px;
+    }
+
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--verde-oscuro);
+      font-size: 34px;
+      margin-bottom: 20px;
+      border-bottom: 3px solid var(--verde-claro);
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    section h3 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      color: var(--verde-medio);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    section p, section li {
+      margin-bottom: 10px;
+      line-height: 1.8;
+      font-size: 15.5px;
+    }
+
+    section ul {
+      padding-left: 20px;
+    }
+
+    /* ===== SECCIÓN NOSOTROS ===== */
+    #nosotros {
+      background: var(--crema);
+    }
+
+    /* ===== SECCIÓN PRODUCTOS ===== */
+    #productos {
+      background: var(--blanco);
+    }
+
+    .productos-intro {
+      margin-bottom: 40px;
+    }
+
+    /* ===== GALERÍA DE PRODUCTOS ===== */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 10px;
+    }
+
+    .tarjeta {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+      background: var(--blanco);
+      border: 1px solid #e0ebe3;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 32px rgba(15,61,46,0.16);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tarjeta-info {
+      padding: 18px 20px 22px;
+    }
+
+    .tarjeta-info h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--verde-oscuro);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .tarjeta-info p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: var(--verde-medio);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* ===== SECCIÓN CONTACTO SIMPLE (original) ===== */
+    #contacto {
+      background: var(--crema);
+    }
+
+    #contacto p {
+      font-size: 15px;
+    }
+
+    /* ============================================================
+       MODIFICACIÓN: NUEVA SECCIÓN "CONTÁCTENOS" CON FORMULARIO
+       Agregada según requisitos de la guía académica.
+       El enlace del menú "Contáctenos" apunta a #contactenos
+       ============================================================ */
+
+    #contactenos {
+      background: var(--blanco);
+      padding: 70px 80px;
+    }
+
+    /* Título centrado de la sección */
+    #contactenos .formulario-titulo {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    #contactenos .formulario-titulo h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--verde-oscuro);
+      font-size: 34px;
+      border-bottom: 3px solid var(--verde-claro);
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    #contactenos .formulario-titulo p {
+      color: #666;
+      font-size: 15px;
+      margin-top: 14px;
+    }
+
+    /* Contenedor centrado con bordes suaves */
+    .formulario-contenedor {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--crema);
+      border-radius: 14px;
+      padding: 44px 48px;
+      box-shadow: 0 6px 28px rgba(15, 61, 46, 0.10);
+      border: 1px solid #d8ead9;
+    }
+
+    /* Grupo de cada campo: etiqueta + input alineados verticalmente */
+    .campo-grupo {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 22px;
+    }
+
+    .campo-grupo label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    /* Estilo unificado para inputs y textarea */
+    .campo-grupo input,
+    .campo-grupo textarea {
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      color: var(--texto);
+      background: var(--blanco);
+      border: 1.5px solid #c5dcc7;
+      border-radius: 6px;
+      padding: 11px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .campo-grupo input:focus,
+    .campo-grupo textarea:focus {
+      border-color: var(--verde-medio);
+      box-shadow: 0 0 0 3px rgba(47, 125, 50, 0.12);
+    }
+
+    .campo-grupo textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    /* Botón verde "Enviar datos" con efecto hover */
+    .btn-enviar {
+      width: 100%;
+      background: var(--verde-medio);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 24px;
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.25s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-enviar:hover {
+      background: #1e5c23;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 61, 46, 0.25);
+    }
+
+    .btn-enviar:active {
+      transform: translateY(0);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--verde-oscuro);
+      color: #cde8d3;
+      padding: 40px 80px 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      color: white;
+      font-size: 17px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--verde-claro);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .footer-col p, .footer-col a {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #b8d8bf;
+      text-decoration: none;
+      display: block;
+    }
+
+    .footer-col a:hover {
+      color: var(--verde-claro);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #90b898;
+    }
+
+    .footer-bottom strong {
+      color: #d4edda;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      section { padding: 40px 24px; }
+      .galeria { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      footer { padding: 30px 24px 20px; }
+      .banner-texto h1 { font-size: 32px; }
+      nav a { margin-left: 12px; font-size: 11px; }
+
+      /* MODIFICACIÓN: responsive para la sección del formulario */
+      #contactenos { padding: 40px 24px; }
+      .formulario-contenedor { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO Y NAVEGACIÓN ===== -->
+  <header>
+    <div class="barra-nav">
+      <div class="logo">Manyla P.G.O</div>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#productos">Productos</a>
+        <!-- MODIFICACIÓN: el enlace "Contáctenos" ahora apunta a #contactenos (formulario) -->
+        <a href="#contactenos">Contáctenos</a>
+      </nav>
+    </div>
+
+    <!-- BANNER PRINCIPAL -->
+    <div class="banner" id="inicio">
+      <div class="banner-texto">
+        <h1>Manyla P.G.O</h1>
+        <p>
+          Empresa dedicada a ofrecer productos orgánicos de alta calidad: frutas, verduras,
+          lácteos y pescados, cultivados y procesados de manera responsable y sostenible.
+          Mejoramos tu salud mientras cuidamos el planeta.
+        </p>
+        <a href="#nosotros" class="btn">Saber más</a>
+        <a href="#productos" class="btn">Productos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SECCIÓN NOSOTROS (original, sin cambios) ===== -->
+  <section id="nosotros">
+    <h2>Nosotros</h2>
+    <p>
+      Manyla P.G.O nace con el propósito de ofrecer productos orgánicos accesibles,
+      frescos y libres de químicos a la comunidad del centro de Popayán.
+      Trabajamos directamente con productores locales comprometidos con la sostenibilidad
+      y el cuidado del medio ambiente.
+    </p>
+
+    <h3>Misión</h3>
+    <p>
+      Ofrecer productos orgánicos de alta calidad —frutas, verduras, lácteos y pescados—
+      cultivados y procesados de manera responsable y sostenible, comprometiéndonos a mejorar
+      la salud y el bienestar de nuestros clientes promoviendo prácticas agrícolas que cuidan
+      del medio ambiente.
+    </p>
+
+    <h3>Visión</h3>
+    <p>
+      Convertirnos en la empresa líder en la venta de productos orgánicos en Popayán y sus
+      alrededores en los próximos 5 años, siendo reconocidos por la calidad de nuestros productos,
+      la sostenibilidad de nuestros procesos y el excelente servicio al cliente.
+    </p>
+  </section>
+
+  <!-- ===== SECCIÓN PRODUCTOS (original, sin cambios) ===== -->
+  <section id="productos">
+    <h2>Productos &amp; Servicios</h2>
+    <p class="productos-intro">
+      En Manyla P.G.O ofrecemos una amplia variedad de productos orgánicos de alta calidad,
+      directamente del campo a tu mesa.
+    </p>
+
+    <div class="galeria">
+
+      <div class="tarjeta">
+        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=700&q=80"
+             alt="Frutas y verduras orgánicas">
+        <div class="tarjeta-info">
+          <span class="badge">🌿 Orgánico</span>
+          <h4>Frutas y Verduras</h4>
+          <p>Selección fresca de temporada cultivada sin pesticidas ni agroquímicos, directamente de productores locales de la región.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <img src="https://images.unsplash.com/photo-1552767059-ce182ead6c1b?w=700&q=80"
+             alt="Quesos orgánicos artesanales">
+        <div class="tarjeta-info">
+          <span class="badge">🧀 Artesanal</span>
+          <h4>Quesos Artesanales</h4>
+          <p>Quesos orgánicos elaborados con leche de vacas criadas en pastizales naturales, sin hormonas ni antibióticos.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=700&q=80"
+             alt="Pescados orgánicos frescos">
+        <div class="tarjeta-info">
+          <span class="badge">🐟 Fresco</span>
+          <h4>Pescados Orgánicos</h4>
+          <p>Pescado fresco de fuentes sostenibles y libres de contaminantes, garantizando la mejor calidad nutricional.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <img src="https://images.unsplash.com/photo-1607305387299-a3d9611cd469?w=700&q=80"
+             alt="Canastas saludables por suscripción">
+        <div class="tarjeta-info">
+          <span class="badge">🧺 Algo más</span>
+          <h4>Canastas Saludables</h4>
+          <p>Canastas personalizadas con granos, frutas, verduras y lácteos entregadas directamente en tu hogar cada semana.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN CONTACTO SIMPLE (original, conservada) ===== -->
+  <section id="contacto">
+    <h2>Contáctenos</h2>
+    <p>📍 Popayán, Colombia — Centro histórico</p>
+    <p>📞 300 707 5862</p>
+    <p>🌱 <em>"Porque eres lo que comes, cuidamos lo que comes"</em></p>
+  </section>
+
+  <!-- ============================================================
+       MODIFICACIÓN: NUEVA SECCIÓN "CONTÁCTENOS" CON FORMULARIO
+       Identificador: id="contactenos"
+       El enlace del menú <a href="#contactenos"> dirige aquí.
+       ============================================================ -->
+  <section id="contactenos">
+
+    <!-- Título centrado según guía -->
+    <div class="formulario-titulo">
+      <h2>Contáctenos</h2>
+      <p>Escríbenos y te responderemos a la mayor brevedad posible.</p>
+    </div>
+
+    <!-- Contenedor del formulario: centrado, fondo claro, bordes suaves -->
+    <div class="formulario-contenedor">
+
+      <!-- Campo Nombre -->
+      <div class="campo-grupo">
+        <label for="nombre">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          placeholder="Tu nombre completo"
+          required
+        >
+      </div>
+
+      <!-- Campo Correo electrónico -->
+      <div class="campo-grupo">
+        <label for="correo">Correo electrónico</label>
+        <input
+          type="email"
+          id="correo"
+          name="correo"
+          placeholder="tucorreo@ejemplo.com"
+          required
+        >
+      </div>
+
+      <!-- Campo Asunto -->
+      <div class="campo-grupo">
+        <label for="asunto">Asunto</label>
+        <input
+          type="text"
+          id="asunto"
+          name="asunto"
+          placeholder="¿En qué podemos ayudarte?"
+        >
+      </div>
+
+      <!-- Campo Mensaje -->
+      <div class="campo-grupo">
+        <label for="mensaje">Mensaje</label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          placeholder="Escribe aquí tu mensaje..."
+          required
+        ></textarea>
+      </div>
+
+      <!-- Botón verde "Enviar datos" con efecto hover -->
+      <button type="button" class="btn-enviar">Enviar datos</button>
+
+    </div>
+  </section>
+  <!-- FIN MODIFICACIÓN: sección formulario -->
+
+  <!-- ===== FOOTER (original, sin cambios) ===== -->
+  <footer>
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <h4>Manyla P.G.O</h4>
+        <p>Productos orgánicos frescos y saludables para toda la familia, con amor desde Popayán.</p>
+        <p style="margin-top:10px; color:#d4edda; font-style:italic;">"Porque eres lo que comes,<br>cuidamos lo que comes"</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#productos">Productos</a>
+        <!-- MODIFICACIÓN: enlace del footer también actualizado a #contactenos -->
+        <a href="#contactenos">Contáctenos</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>📍 Centro de Popayán, Cauca</p>
+        <p>📞 300 707 5862</p>
+        <p>🌐 Colombia</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 <strong>Manyla P.G.O</strong> · Todos los derechos reservados &nbsp;|&nbsp; Desarrollado por <strong>Nicolás Idrobo Yasnó</strong></p>
+    </div>
+  </footer>
+
+</body>
+</html>
